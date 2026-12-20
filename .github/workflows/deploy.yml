@@ -12,6 +12,9 @@ permissions:
 concurrency:
   group: deploy
 
+env:
+  TZ: America/New_York # resume date is local, not UTC
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
