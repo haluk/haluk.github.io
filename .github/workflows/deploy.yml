@@ -1,0 +1,56 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: xu-cheng/latex-action@4.1.0
+        with:
+          working_directory: cv
+          root_file: hdogan_resume.tex
+          # no -pdf here: cv/latexmkrc picks the engine
+          args: -file-line-error -halt-on-error -interaction=nonstopmode
+      - run: cp cv/hdogan_resume.pdf content/misc/
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: DeLaGuardo/setup-clojure@13.8.0
+        with:
+          lein: latest
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2
+          key: m2-${{ hashFiles('project.clj') }}
+      - run: lein run
+      # cryogen-core names the folder "Haluk%20Dogan", but its URL resolves to "Haluk Dogan"
+      - run: mv "public/authors-output/Haluk%20Dogan" "public/authors-output/Haluk Dogan"
+      - name: Publish to master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s public/index.html
+          git clone --depth 1 --branch master "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" out
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R public/. out/
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Deploy ${GITHUB_SHA}"
+          git push
+          # pushes made with GITHUB_TOKEN don't trigger a Pages build
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"

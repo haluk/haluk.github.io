@@ -1,4 +1,5 @@
-* {
+/* MathJax needs its own fonts */
+*:not(mjx-container, mjx-container *) {
     font-family: 'FantasqueSansMonoRegular';
 }
 
