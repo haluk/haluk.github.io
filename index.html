@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://haluk.github.io">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/fantasque-sans-mono" type="text/css"/>
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/gruvbox-dark.min.css">
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/gruvbox-dark-medium.min.css">
         <link rel="stylesheet" href="https://unpkg.com/awsm.css/dist/awsm_theme_mischka.min.css">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
         <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
@@ -37,7 +37,7 @@
                 ]
             </p>
             <aside>
-                <p>This site uses Travis for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
+                <p>This site uses GitHub Actions for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
             </aside>
         </header>
         <main>
@@ -115,7 +115,7 @@
     </div>
     <p>Compiling slock from source needs further steps to make it work.</p><pre><code class="bash">chown root ./slock
 chmod u+s ./slock
- </code></pre>
+</code></pre>
     <a href="/posts-output/2021-08-29-linux/">Continue reading &#8594;</a>
     <hr>
     
@@ -129,7 +129,9 @@ chmod u+s ./slock
             </div>
         </div>
     </div>
-    <p>I can't open some websites when I am connected to VPN. Default MTU size was 1500 when interface was up. In order to find the right MTU value, I tried following command:</p><pre><code class="bash">ping -c 3 -M do -s 1300 stackoverflow.com
+    <p>I can't open some websites when I am connected to VPN. Default MTU size was 1500
+when interface was up. In order to find the right MTU value, I tried following
+command:</p><pre><code class="bash">ping -c 3 -M do -s 1300 stackoverflow.com
 </code></pre>
     <a href="/posts-output/2021-08-03-network/">Continue reading &#8594;</a>
     <hr>
@@ -144,14 +146,15 @@ chmod u+s ./slock
             </div>
         </div>
     </div>
-    <p><a href="https://novelist.xyz/tech/improve-font-rendering-arch-linux-no-infinality/">This</a> is a great post for better font rendering in Linux.</p><pre><code class="bash"># edit /etc/profile.d/freetype2.sh
+    <p><a href="https://novelist.xyz/tech/improve-font-rendering-arch-linux-no-infinality/">This</a>
+is a great post for better font rendering in Linux.</p><pre><code class="bash"># edit /etc/profile.d/freetype2.sh
 export FREETYPE_PROPERTIES="truetype:interpreter-version=38"
 
 cd /etc/fonts/conf.d
 ln -s /usr/share/fontconfig/conf.default/10-hinting-slight.conf .
 ln -s /usr/share/fontconfig/conf.avail/10-sub-pixel-rgb.conf .
 ln -s /usr/share/fontconfig/conf.avail/11-lcdfilter-default.conf .
- </code></pre>
+</code></pre>
     <a href="/posts-output/2021-07-19-linux/">Continue reading &#8594;</a>
     <hr>
     
@@ -252,17 +255,16 @@ make -j$(nproc)
                 <h1 class="blue">)</h1>
             </header>
             <dd>
-                <!-- <footer>Copyright &copy; 2024 Haluk Dogan</footer> -->
+                <!-- <footer>Copyright &copy; 2026 Haluk Dogan</footer> -->
                 <footer>Copyright &copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Haluk Dogan</footer>
                 <footer>Powered by <a href="http://cryogenweb.org">Cryogen</a></footer>
             </dd>
         </dl>
     </main>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/lisp.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>   
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/lisp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>   
     
     
     </body>

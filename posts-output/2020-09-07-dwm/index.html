@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://haluk.github.io/posts-output/2020-09-07-dwm/">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/fantasque-sans-mono" type="text/css"/>
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/gruvbox-dark.min.css">
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/gruvbox-dark-medium.min.css">
         <link rel="stylesheet" href="https://unpkg.com/awsm.css/dist/awsm_theme_mischka.min.css">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
         <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
@@ -37,7 +37,7 @@
                 ]
             </p>
             <aside>
-                <p>This site uses Travis for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
+                <p>This site uses GitHub Actions for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
             </aside>
         </header>
         <main>
@@ -106,27 +106,28 @@
 <br/>
 <div>
     
-    <p>If you have a directory with lots of files in it, this <i>POSIX compliant Bash</i> script is here to help  you to move its files into subdirectories. <pre><code class="bash">#!/usr/bin/env bash
+    <p>If you have a directory with lots of files in it, this <em>POSIX compliant Bash</em> script is here to help
+you to move its files into subdirectories.</p><pre><code class="bash">#!/usr/bin/env bash
 
-echo &quot;$&#40;find . -type f | wc -l&#41;&quot; files
+echo "$(find . -type f | wc -l)" files
 
-printf &quot;How many subdirectories: &quot;
+printf "How many subdirectories: "
 read -r F
-printf &quot;Subdirectories prefix: &quot;
+printf "Subdirectories prefix: "
 read -r S
 
 PARENT=${PWD}
 n=0
-for i in &#42;
+for i in *
 do
-  if &#91; $&#40;&#40;n+=1&#41;&#41; -gt &quot;$F&quot; &#93;; then
-    n=1
-  fi
-  todir=$PARENT/&quot;$S&quot;&#95;$n
-  &#91; -d &quot;$todir&quot; &#93; || mkdir &quot;$todir&quot; 
-  mv &quot;$i&quot; &quot;$todir&quot; 
+ if [ $((n+=1)) -gt "$F" ]; then
+   n=1
+ fi
+ todir=$PARENT/"$S"_$n
+ [ -d "$todir" ] || mkdir "$todir" 
+ mv "$i" "$todir" 
 done
-</code></pre></p>
+</code></pre>
 </div>
 <br/>
 
@@ -159,17 +160,16 @@ done
                 <h1 class="blue">)</h1>
             </header>
             <dd>
-                <!-- <footer>Copyright &copy; 2024 Haluk Dogan</footer> -->
+                <!-- <footer>Copyright &copy; 2026 Haluk Dogan</footer> -->
                 <footer>Copyright &copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Haluk Dogan</footer>
                 <footer>Powered by <a href="http://cryogenweb.org">Cryogen</a></footer>
             </dd>
         </dl>
     </main>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/lisp.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>   
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/lisp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>   
     
     
     </body>

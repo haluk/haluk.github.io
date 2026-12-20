@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://haluk.github.io/posts-output/2019-08-04-linux/">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/fantasque-sans-mono" type="text/css"/>
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/gruvbox-dark.min.css">
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/gruvbox-dark-medium.min.css">
         <link rel="stylesheet" href="https://unpkg.com/awsm.css/dist/awsm_theme_mischka.min.css">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
         <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
@@ -37,7 +37,7 @@
                 ]
             </p>
             <aside>
-                <p>This site uses Travis for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
+                <p>This site uses GitHub Actions for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
             </aside>
         </header>
         <main>
@@ -106,33 +106,35 @@
 <br/>
 <div>
     
-    <p>I heavily use two <i>bash</i> functions I defined. <i>listcols</i> is for listing columns along with its column index, and <i>prettycsv</i> is for displaying delimited files nicely formatted in the terminal.  </p><pre><code class="bash"> function listcols {
-    local arg sep
-    sep=&quot;,&quot;
-    while getopts 's:' arg
-    do
-        case ${arg} in
-            s&#41; sep=${OPTARG};;
-            &#42;&#41; return 1 # illegal option
-        esac
-    done
-    shift $&#40;&#40;OPTIND -1&#41;&#41;
-    awk -F$sep '{for &#40;i = 1; i &lt;= NF; i++&#41; print i&quot;:&quot;, $i; exit}' $@
+    <p>I heavily use two <em>bash</em> functions I defined. <em>listcols</em> is for listing columns
+along with its column index, and <em>prettycsv</em> is for displaying delimited files nicely
+formatted in the terminal.</p><pre><code class="bash">function listcols {
+   local arg sep
+   sep=","
+   while getopts 's:' arg
+   do
+       case ${arg} in
+           s) sep=${OPTARG};;
+           *) return 1 # illegal option
+       esac
+   done
+   shift $((OPTIND -1))
+   awk -F$sep '{for (i = 1; i &lt;= NF; i++) print i":", $i; exit}' $@
 }
- </code></pre> <pre><code class="bash"> function prettycsv {
-    local arg sep
-    sep=&quot;,&quot;
-    while getopts 's:' arg
-    do
-        case ${arg} in
-            s&#41; sep=${OPTARG};;
-            &#42;&#41; return 1 # illegal option
-        esac
-    done
-    shift $&#40;&#40;OPTIND -1&#41;&#41;
-    column -t -s$sep -n &quot;$@&quot; | less -N -F -S -X -K
+</code></pre><pre><code class="bash">function prettycsv {
+   local arg sep
+   sep=","
+   while getopts 's:' arg
+   do
+       case ${arg} in
+           s) sep=${OPTARG};;
+           *) return 1 # illegal option
+       esac
+   done
+   shift $((OPTIND -1))
+   column -t -s$sep -n "$@" | less -N -F -S -X -K
 }
- </code></pre>
+</code></pre>
 </div>
 <br/>
 
@@ -165,17 +167,16 @@
                 <h1 class="blue">)</h1>
             </header>
             <dd>
-                <!-- <footer>Copyright &copy; 2024 Haluk Dogan</footer> -->
+                <!-- <footer>Copyright &copy; 2026 Haluk Dogan</footer> -->
                 <footer>Copyright &copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Haluk Dogan</footer>
                 <footer>Powered by <a href="http://cryogenweb.org">Cryogen</a></footer>
             </dd>
         </dl>
     </main>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/lisp.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>   
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/lisp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>   
     
     
     </body>

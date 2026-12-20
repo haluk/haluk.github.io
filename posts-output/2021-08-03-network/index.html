@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://haluk.github.io/posts-output/2021-08-03-network/">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/fantasque-sans-mono" type="text/css"/>
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/gruvbox-dark.min.css">
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/gruvbox-dark-medium.min.css">
         <link rel="stylesheet" href="https://unpkg.com/awsm.css/dist/awsm_theme_mischka.min.css">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
         <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
@@ -37,7 +37,7 @@
                 ]
             </p>
             <aside>
-                <p>This site uses Travis for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
+                <p>This site uses GitHub Actions for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
             </aside>
         </header>
         <main>
@@ -106,17 +106,21 @@
 <br/>
 <div>
     
-    <p>I can't open some websites when I am connected to VPN. Default MTU size was 1500 when interface was up. In order to find the right MTU value, I tried following command:</p><pre><code class="bash">ping -c 3 -M do -s 1300 stackoverflow.com
+    <p>I can't open some websites when I am connected to VPN. Default MTU size was 1500
+when interface was up. In order to find the right MTU value, I tried following
+command:</p><pre><code class="bash">ping -c 3 -M do -s 1300 stackoverflow.com
 </code></pre><p>1300 worked for me. I modified the MTU size to 1300+28=1328.</p><pre><code class="bash">emacs -nw /etc/NetworkManager/dispatcher.d/01-ifupdown
 
 #!/bin/sh
 
 #info : pre-up and pre-down are not implemented in network-manager
 
-if &#91; &quot;$2&quot; = &quot;vpn-up&quot; &#93;; then
-    /sbin/ifconfig &quot;$1&quot; mtu 1328
+if [ "$2" = "vpn-up" ]; then
+    /sbin/ifconfig "$1" mtu 1328
 fi
- </code></pre><p>To check if it's updated, you can run <code>ifconfig</code> and then verify MTU size.</p><p>I still needed to change network settings in Firefox. To make that change, follow Firefox -> Settings -> Network Settings -> Auto-detect proxy settings for this network.</p>
+</code></pre><p>To check if it's updated, you can run <code>ifconfig</code> and then verify MTU size.</p><p>I still needed to change network settings in Firefox. To make that change,
+follow Firefox -&gt; Settings -&gt; Network Settings -&gt; Auto-detect proxy settings for
+this network.</p>
 </div>
 <br/>
 
@@ -149,17 +153,16 @@ fi
                 <h1 class="blue">)</h1>
             </header>
             <dd>
-                <!-- <footer>Copyright &copy; 2024 Haluk Dogan</footer> -->
+                <!-- <footer>Copyright &copy; 2026 Haluk Dogan</footer> -->
                 <footer>Copyright &copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Haluk Dogan</footer>
                 <footer>Powered by <a href="http://cryogenweb.org">Cryogen</a></footer>
             </dd>
         </dl>
     </main>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/lisp.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>   
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/lisp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>   
     
     
     </body>

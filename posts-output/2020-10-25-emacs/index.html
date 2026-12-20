@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://haluk.github.io/posts-output/2020-10-25-emacs/">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/fantasque-sans-mono" type="text/css"/>
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/gruvbox-dark.min.css">
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/gruvbox-dark-medium.min.css">
         <link rel="stylesheet" href="https://unpkg.com/awsm.css/dist/awsm_theme_mischka.min.css">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
         <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
@@ -37,7 +37,7 @@
                 ]
             </p>
             <aside>
-                <p>This site uses Travis for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
+                <p>This site uses GitHub Actions for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
             </aside>
         </header>
         <main>
@@ -106,25 +106,25 @@
 <br/>
 <div>
     
-    <pre><code class="lisp">&#40;defun get-only-matched &#40;query&#41;
-  &quot;Goto the beginning of the current buffer; perform the search and store the matched strings
+    <pre><code class="lisp">(defun get-only-matched (query)
+  "Goto the beginning of the current buffer; perform the search and store the matched strings
    Go back to the point of origin; create a new buffer; insert the matched strings into the new buffer
-   Switch to the new buffer; go to the beginning of the new buffer.&quot;
-  &#40;interactive &quot;sQuery:&quot;&#41;
-  &#40;let &#40;matched-list&#41;
-    &#40;save-excursion
-      &#40;goto-char &#40;point-min&#41;&#41;
-      &#40;while &#40;re-search-forward query nil t&#41;
-        &#40;push
-         &#40;buffer-substring-no-properties &#40;match-beginning 0&#41; &#40;match-end 0&#41;&#41;
-         matched-list&#41;&#41;&#41;
-    &#40;with-current-buffer &#40;get-buffer-create &quot;&#42;MATCHED&#42;&quot;&#41;
-      &#40;mapc
-       &#40;lambda &#40;matched&#41;
-         &#40;insert matched &quot;\n&quot;&#41;&#41;
-       matched-list&#41;&#41;
-    &#40;switch-to-buffer &#40;get-buffer &quot;&#42;MATCHED&#42;&quot;&#41;&#41;
-    &#40;goto-char &#40;point-min&#41;&#41;&#41;&#41;
+   Switch to the new buffer; go to the beginning of the new buffer."
+  (interactive "sQuery:")
+  (let (matched-list)
+    (save-excursion
+      (goto-char (point-min))
+      (while (re-search-forward query nil t)
+        (push
+         (buffer-substring-no-properties (match-beginning 0) (match-end 0))
+         matched-list)))
+    (with-current-buffer (get-buffer-create "*MATCHED*")
+      (mapc
+       (lambda (matched)
+         (insert matched "\n"))
+       matched-list))
+    (switch-to-buffer (get-buffer "*MATCHED*"))
+    (goto-char (point-min))))
 </code></pre>
 </div>
 <br/>
@@ -156,17 +156,16 @@
                 <h1 class="blue">)</h1>
             </header>
             <dd>
-                <!-- <footer>Copyright &copy; 2024 Haluk Dogan</footer> -->
+                <!-- <footer>Copyright &copy; 2026 Haluk Dogan</footer> -->
                 <footer>Copyright &copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Haluk Dogan</footer>
                 <footer>Powered by <a href="http://cryogenweb.org">Cryogen</a></footer>
             </dd>
         </dl>
     </main>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/lisp.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>   
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/lisp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>   
     
     
     </body>

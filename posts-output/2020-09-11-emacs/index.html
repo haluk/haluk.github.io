@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://haluk.github.io/posts-output/2020-09-11-emacs/">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/fantasque-sans-mono" type="text/css"/>
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.9/styles/gruvbox-dark.min.css">
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/base16/gruvbox-dark-medium.min.css">
         <link rel="stylesheet" href="https://unpkg.com/awsm.css/dist/awsm_theme_mischka.min.css">
         <link rel="shortcut icon" href="/img/favicon.ico" type="image/x-icon">
         <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
@@ -37,7 +37,7 @@
                 ]
             </p>
             <aside>
-                <p>This site uses Travis for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
+                <p>This site uses GitHub Actions for CI from <a href="https://github.com/haluk/haluk.github.io/tree/source" target="_blank">source</a></p>
             </aside>
         </header>
         <main>
@@ -110,7 +110,7 @@
 </code></pre><p>My configuration for mailbox synchronizer (<em>$HOME/.mbsyncrc</em>):</p><pre><code class="plaintext">IMAPAccount vivaldi
 Host imap.vivaldi.net
 User hdogan@vivaldi.net
-PassCmd &quot;pass mail/hdogan@vivaldi.net&quot;
+PassCmd "pass mail/hdogan@vivaldi.net"
 SSLType IMAPS
 CertificateFile /etc/ssl/certs/ca-certificates.crt
 
@@ -119,19 +119,19 @@ Account vivaldi
 
 MaildirStore vivaldi-local
 Subfolders Verbatim
-Path &#126;/.mail/hdogan@vivaldi.net/
-Inbox &#126;/.mail/hdogan@vivaldi.net/Inbox
+Path ~/.mail/hdogan@vivaldi.net/
+Inbox ~/.mail/hdogan@vivaldi.net/Inbox
 
 Channel vivaldi
 Master :vivaldi-remote:
 Slave :vivaldi-local:
-Patterns &#42;
+Patterns *
 Create Both
-SyncState &#42;
+SyncState *
 </code></pre><p>My configuration for sending email (<em>$HOME/.msmtprc</em>):</p><pre><code class="plaintext">defaults
 port 587
 tls on
-tls&#95;trust&#95;file /etc/ssl/certs/ca-certificates.crt
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
 
 account vivaldi
 host smtp.vivaldi.net
@@ -143,11 +143,11 @@ passwordeval pass mail/hdogan@vivaldi.net
 account default : vivaldi
 </code></pre><p>I initialized <code>notmuch</code> database with <code>notmuch setup</code> with tags <code>unread;inbox;new;sent;flagged;actionable</code>.</p><p>I needed to change <code>sendmail-program</code> in <code>Doom Emacs</code> config (<em>$HOME/.doom.d/config.el</em>):</p><pre><code class="lisp">;; Email
 ; use msmtp
-&#40;setq message-send-mail-function 'message-send-mail-with-sendmail&#41;
-&#40;setq sendmail-program &quot;/usr/bin/msmtp&quot;&#41;
+(setq message-send-mail-function 'message-send-mail-with-sendmail)
+(setq sendmail-program "/usr/bin/msmtp")
 ; tell msmtp to choose the SMTP server according to the from field in the outgoing email
-&#40;setq message-sendmail-extra-arguments '&#40;&quot;--read-envelope-from&quot;&#41;&#41;
-&#40;setq message-sendmail-f-is-evil 't&#41;
+(setq message-sendmail-extra-arguments '("--read-envelope-from"))
+(setq message-sendmail-f-is-evil 't)
 </code></pre>
 </div>
 <br/>
@@ -179,17 +179,16 @@ account default : vivaldi
                 <h1 class="blue">)</h1>
             </header>
             <dd>
-                <!-- <footer>Copyright &copy; 2024 Haluk Dogan</footer> -->
+                <!-- <footer>Copyright &copy; 2026 Haluk Dogan</footer> -->
                 <footer>Copyright &copy; <script type="text/javascript">document.write( new Date().getFullYear() );</script> Haluk Dogan</footer>
                 <footer>Powered by <a href="http://cryogenweb.org">Cryogen</a></footer>
             </dd>
         </dl>
     </main>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/languages/lisp.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>   
+    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/lisp.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>   
     
     
     </body>
